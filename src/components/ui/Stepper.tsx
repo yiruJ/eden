@@ -180,6 +180,8 @@ const SEGMENT_CLASS = `relative box-border flex min-w-0 cursor-pointer [touch-ac
 const SEGMENT_ROW = 'h-11 flex-[1_1_auto] items-center justify-center gap-2 px-2.5';
 const SEGMENT_RAIL = 'h-auto flex-none items-start justify-start gap-2.5 p-2.5';
 const BADGE_CLASS = `grid h-[22px] w-[22px] flex-none place-items-center rounded-full text-[11.5px] leading-none font-semibold tabular-nums ${MUTED} [box-shadow:inset_0_0_0_1px_var(--stepper-faint)] [transition:background-color_0.15s_ease,box-shadow_0.15s_ease,color_0.15s_ease] data-[status=active]:text-[color:var(--stepper-ink)] data-[status=active]:[box-shadow:inset_0_0_0_1.5px_var(--stepper-ink)] data-[status=complete]:text-[color:var(--stepper-solid-ink)] data-[status=complete]:[background:var(--stepper-solid)] data-[status=complete]:[box-shadow:none]`;
+// Steps with an `icon` show it as a flat glyph (no numbered ring); colour carries the status
+const ICON_BADGE_CLASS = `grid h-[22px] w-[22px] flex-none place-items-center ${MUTED} transition-colors duration-200 data-[status=active]:text-[color:var(--stepper-ink)] data-[status=complete]:text-[color:var(--stepper-solid)]`;
 const TITLE_CLASS =
   'overflow-hidden text-[13px] leading-[1.2] font-semibold text-ellipsis whitespace-nowrap transition-colors duration-200';
 const DESCRIPTION_CLASS = `overflow-hidden text-[12px] leading-[1.35] text-ellipsis whitespace-nowrap ${MUTED}`;
@@ -445,17 +447,16 @@ export function Stepper({
     ? { '--stepper-solid': accentColor, '--stepper-solid-ink': readableOn(accentColor) }
     : {};
 
-  const badge = (entry: ReactElement<StepProps>, number: number, status: 'complete' | 'active' | 'upcoming') => (
-    <span className={BADGE_CLASS} data-status={status}>
-      {status === 'complete' ? (
-        <Check />
-      ) : entry.props.icon ? (
-        <span className="grid place-items-center">{entry.props.icon}</span>
-      ) : (
-        number
-      )}
-    </span>
-  );
+  const badge = (entry: ReactElement<StepProps>, number: number, status: 'complete' | 'active' | 'upcoming') =>
+    entry.props.icon ? (
+      <span className={ICON_BADGE_CLASS} data-status={status} aria-hidden="true">
+        {entry.props.icon}
+      </span>
+    ) : (
+      <span className={BADGE_CLASS} data-status={status}>
+        {status === 'complete' ? <Check /> : number}
+      </span>
+    );
 
   const header = () => {
     if (kind === 'dots') {

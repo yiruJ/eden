@@ -1,9 +1,12 @@
-import { GlassIcons } from '../ui/GlassIcons';
+interface LessonStep {
+  title: string;
+  body: string;
+}
 
-const steps = [
+const steps: LessonStep[] = [
   {
     title: 'Meet the teacher',
-    body: 'Your child\'s teacher starts by getting to know them, at a pace that suits them.',
+    body: 'You both meet the teacher, who starts by getting to know your child.',
   },
   {
     title: 'Try the instrument',
@@ -20,48 +23,30 @@ export function FirstLessonSection() {
     <section className="py-16 px-6 bg-white">
       <div className="max-w-3xl mx-auto">
         <h2 className="mb-8 md:mb-10 text-3xl sm:text-4xl font-display font-bold text-charcoal leading-tight">
-          What happens at your first lesson
+          During your first lesson...
         </h2>
 
         <ol>
           {steps.map(({ title, body }, i) => (
-            <li key={title} className="flex gap-6 sm:gap-8 pb-6 last:pb-0">
-              <div className="relative flex items-center shrink-0">
-                {/* Two segments, so the line still joins up with the number centred on cards of any height.
-                    The 40px offset is half the 64px icon plus an 8px gap. */}
-                {i > 0 && (
-                  <span
-                    className="absolute left-1/2 -translate-x-1/2 top-0 bottom-[calc(50%+40px)] w-px bg-primary/30"
-                    aria-hidden="true"
-                  />
-                )}
-                {i < steps.length - 1 && (
-                  <span
-                    className="absolute left-1/2 -translate-x-1/2 top-[calc(50%+40px)] -bottom-6 w-px bg-primary/30"
-                    aria-hidden="true"
-                  />
-                )}
-                <GlassIcons
-                  items={[
-                    {
-                      icon: <span className="relative -top-1.5 font-display font-bold italic text-3xl leading-none">{i + 1}</span>,
-                      color: 'linear-gradient(135deg, #4aaf81, #2f7d5b)',
-                      className: '!cursor-default',
-                    },
-                  ]}
-                  size={64}
-                  gap={0}
-                  columns={1}
-                  theme="light"
-                  plate="tilt"
-                  tilt={12}
-                  refraction={0.25}
-                  tintOpacity={0.08}
-                  hover="lift"
-                  labels="none"
-                />
+            <li key={title} className="grid grid-cols-[2.75rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-x-4 sm:gap-x-6 pb-6 last:pb-0">
+              {/* The numeral is the one bold element here: big Playfair italic, no badge around it.
+                  The <ol> already announces the order, so it's hidden from screen readers.
+                  A deeper shade of the brand green keeps it above 4.5:1 on white.
+
+                  The column is exactly as tall as the card (the row gap is the <li>'s padding), and two equal
+                  flex-1 segments sit either side of the numeral, so it's centred on the card. text-box trims
+                  the font's built-in space so the my-3/my-4 gaps either side of the numeral are even.
+                  The lower line reaches -bottom-6 to cross the row gap and meet the next step's upper line. */}
+              <div className="flex flex-col items-center" aria-hidden="true">
+                <span className={`mb-3 sm:mb-4 w-px flex-1 ${i > 0 ? 'bg-primary/30' : ''}`} />
+                <span className="font-display italic font-semibold text-5xl sm:text-6xl leading-none lining-nums tabular-nums text-[#2f7d5b] [text-box:trim-both_cap_alphabetic]">
+                  {i + 1}
+                </span>
+                <span className="relative mt-3 sm:mt-4 w-px flex-1">
+                  {i < steps.length - 1 && <span className="absolute inset-x-0 top-0 -bottom-6 bg-primary/30" />}
+                </span>
               </div>
-              <div className="flex-1 min-w-0 rounded-2xl border border-primary/10 bg-background p-5 sm:p-6">
+              <div className="min-w-0 rounded-2xl border border-primary/10 bg-background p-5 sm:p-6">
                 <h3 className="text-lg font-display font-bold text-charcoal">{title}</h3>
                 <p className="mt-2 text-charcoal/70 leading-relaxed">{body}</p>
               </div>

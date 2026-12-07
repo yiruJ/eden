@@ -1,6 +1,10 @@
 // Shared by the homepage section and the Contact page FAQs, so the answers can't drift apart.
 export const parentQuestions = [
   {
+    q: 'Is there parking?',
+    a: 'Yes. We have on-site parking set aside just for Eden families. You\'ll get the full parking details when we confirm your trial lesson.',
+  },
+  {
     q: 'Is my child too young?',
     a: 'We teach children from age 4. At that age a 30 minute lesson is usually the right length, and we usually suggest piano or violin to start. The trial is a simple way to see how your child takes to it.',
   },

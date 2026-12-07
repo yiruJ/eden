@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { parentQuestions } from '../../data/parentQuestions';
 
 export function ParentQuestions() {
@@ -42,13 +41,6 @@ export function ParentQuestions() {
             );
           })}
         </div>
-
-        <Link
-          to="/programs#pricing"
-          className="inline-block mt-6 font-semibold text-charcoal underline underline-offset-4 hover:no-underline"
-        >
-          See full lesson prices
-        </Link>
       </div>
     </section>
   );

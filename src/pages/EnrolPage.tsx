@@ -4,7 +4,9 @@ import emailjs from '@emailjs/browser';
 import { Stepper, Step } from '../components/ui/Stepper';
 import { MapEmbed } from '../components/ui/MapEmbed';
 import { FirstLessonSection } from '../components/sections/FirstLessonSection';
+import { ParentQuestions } from '../components/sections/ParentQuestions';
 import { FadeIn } from '../components/ui/FadeIn';
+import { GoogleRatingBadge } from '../components/ui/GoogleRatingBadge';
 import { SEO } from '../components/SEO';
 import { trackConversion } from '../lib/adsTracking';
 
@@ -19,14 +21,14 @@ const levels = ['Beginner', 'Grade 1–4', 'Grade 5+', 'Not sure'];
 // Parent name and "how did you hear about us" are collected on a paper form at the trial.
 // Step names differ from the old 3-step form ('student', 'lessons', 'contact') so PostHog data stays comparable.
 const TOTAL_STEPS = 2;
-const stepNames: Record<number, string> = { 1: 'student and lessons', 2: 'contact details' };
+const stepNames: Record<number, string> = { 1: 'lessons', 2: 'student and contact details' };
 
 type RequiredField = 'studentName' | 'studentAge' | 'instrument' | 'level' | 'parentPhone' | 'parentEmail' | 'hasOwnInstrument';
 
 // Required fields per step, in on-screen order (the first invalid one gets focus)
 const stepFields: Record<number, RequiredField[]> = {
-  1: ['studentName', 'studentAge', 'instrument', 'level', 'hasOwnInstrument'],
-  2: ['parentPhone', 'parentEmail'],
+  1: ['instrument', 'hasOwnInstrument', 'level'],
+  2: ['studentName', 'studentAge', 'parentPhone', 'parentEmail'],
 };
 
 function validate(form: FormState): Partial<Record<RequiredField, string>> {
@@ -110,7 +112,7 @@ export function EnrolPage() {
       isFirstRender.current = false;
       return;
     }
-    if (step === 2) focusField('parentPhone');
+    if (step === 2) focusField('studentName');
   }, [step]);
 
   function handleStepChange(next: number) {
@@ -198,6 +200,18 @@ export function EnrolPage() {
             <p className="text-lg text-charcoal/65 font-light">
               Just come in, meet your teacher, and see if it feels right.
             </p>
+            <div className="flex justify-center pt-4">
+              <GoogleRatingBadge rating={5} reviewCount={11} />
+            </div>
+            <p className="text-sm text-charcoal/70">
+              Prefer to call first?{' '}
+              <a
+                href="tel:+61434144955"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 rounded"
+              >
+                +61 434 144 955
+              </a>
+            </p>
           </div>
         </section>
       </FadeIn>
@@ -227,42 +241,8 @@ export function EnrolPage() {
                   },
                 }}
               >
-                <Step title="Student">
+                <Step title="Lesson" icon={<MusicNoteIcon />}>
                   <div className="space-y-5">
-                    <Field label="Student's name" htmlFor="studentName" error={errorFor('studentName')} required>
-                      <input
-                        id="studentName"
-                        data-field="studentName"
-                        type="text"
-                        required
-                        autoComplete="off"
-                        autoCapitalize="words"
-                        enterKeyHint="next"
-                        aria-invalid={Boolean(errorFor('studentName'))}
-                        aria-describedby={errorFor('studentName') ? 'studentName-error' : undefined}
-                        value={form.studentName}
-                        onChange={(e) => set('studentName', e.target.value)}
-                        className={inputClassFor(errorFor('studentName'))}
-                      />
-                    </Field>
-                    <Field label="Student's age" htmlFor="studentAge" error={errorFor('studentAge')} required>
-                      <input
-                        id="studentAge"
-                        data-field="studentAge"
-                        type="text"
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        maxLength={2}
-                        required
-                        enterKeyHint="next"
-                        aria-invalid={Boolean(errorFor('studentAge'))}
-                        aria-describedby={errorFor('studentAge') ? 'studentAge-error' : undefined}
-                        value={form.studentAge}
-                        onChange={(e) => set('studentAge', e.target.value.replace(/\D/g, ''))}
-                        onBlur={() => form.studentAge && touch('studentAge')}
-                        className={inputClassFor(errorFor('studentAge'))}
-                      />
-                    </Field>
                     <Field label="Instrument" htmlFor="instrument" error={errorFor('instrument')} required>
                       <SelectInput
                         id="instrument"
@@ -318,8 +298,45 @@ export function EnrolPage() {
                   </div>
                 </Step>
 
-                <Step title="Contact">
+                <Step title="Student & Contact" icon={<UserIcon />}>
                   <div className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <Field label="Student's name" htmlFor="studentName" error={errorFor('studentName')} required>
+                        <input
+                          id="studentName"
+                          data-field="studentName"
+                          type="text"
+                          required
+                          autoComplete="off"
+                          autoCapitalize="words"
+                          enterKeyHint="next"
+                          aria-invalid={Boolean(errorFor('studentName'))}
+                          aria-describedby={errorFor('studentName') ? 'studentName-error' : undefined}
+                          value={form.studentName}
+                          onChange={(e) => set('studentName', e.target.value)}
+                          onBlur={() => form.studentName.trim() && touch('studentName')}
+                          className={inputClassFor(errorFor('studentName'))}
+                        />
+                      </Field>
+                      <Field label="Student's age" htmlFor="studentAge" error={errorFor('studentAge')} required>
+                        <input
+                          id="studentAge"
+                          data-field="studentAge"
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          maxLength={2}
+                          required
+                          enterKeyHint="next"
+                          aria-invalid={Boolean(errorFor('studentAge'))}
+                          aria-describedby={errorFor('studentAge') ? 'studentAge-error' : undefined}
+                          value={form.studentAge}
+                          onChange={(e) => set('studentAge', e.target.value.replace(/\D/g, ''))}
+                          onBlur={() => form.studentAge && touch('studentAge')}
+                          className={inputClassFor(errorFor('studentAge'))}
+                        />
+                      </Field>
+                    </div>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <Field label="Phone number" htmlFor="parentPhone" error={errorFor('parentPhone')} required>
                         <input
@@ -376,8 +393,18 @@ export function EnrolPage() {
               <p role="alert" className="text-sm text-red-600 text-center mt-5">{error}</p>
             )}
             <p className="text-xs text-charcoal/55 text-center mt-10">
-              We'll call or email you within 24 hours.
+              We'll call or email you within 1 business day.
             </p>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* Map */}
+      <FadeIn direction="up">
+        <section className="px-6 py-16 bg-background">
+          <div className="max-w-2xl mx-auto">
+            <MapEmbed className="h-64" />
+            <p className="text-xs text-charcoal/45 text-center mt-3">Shop 24/48 Cooper Street, Strathfield NSW 2135</p>
           </div>
         </section>
       </FadeIn>
@@ -386,14 +413,8 @@ export function EnrolPage() {
         <FirstLessonSection />
       </FadeIn>
 
-      {/* Map */}
       <FadeIn direction="up">
-        <section className="px-6 pt-16 pb-24 bg-background">
-          <div className="max-w-2xl mx-auto">
-            <MapEmbed className="h-64" />
-            <p className="text-xs text-charcoal/45 text-center mt-3">Shop 24/48 Cooper Street, Strathfield NSW 2135</p>
-          </div>
-        </section>
+        <ParentQuestions />
       </FadeIn>
     </>
   );
@@ -511,6 +532,25 @@ function SelectInput({
   );
 }
 
+
+function MusicNoteIcon() {
+  return (
+    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+  );
+}
+
+function UserIcon() {
+  return (
+    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+    </svg>
+  );
+}
 
 function AlertIcon({ className }: { className?: string }) {
   return (
