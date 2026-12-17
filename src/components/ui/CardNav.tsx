@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { gsap } from 'gsap';
+import { NavDropdown } from './NavDropdown';
 import './CardNav.css';
 
 interface NavLink {
@@ -16,6 +17,8 @@ interface NavItem {
   bgColor: string;
   textColor: string;
   links: NavLink[];
+  /** On desktop, show this group as one dropdown under its label instead of separate links. */
+  desktopDropdown?: boolean;
 }
 
 interface CardNavProps {
@@ -164,7 +167,6 @@ export function CardNav({
   // ── Desktop layout ─────────────────────────────────────────────────────────
   if (isDesktop) {
     const allLinks = items.flatMap((item) => item.links);
-    const regularLinks = allLinks.filter((lnk) => lnk.variant !== 'button');
     const ctaLink = allLinks.find((lnk) => lnk.variant === 'button');
 
     return (
@@ -183,11 +185,18 @@ export function CardNav({
 
             {/* Nav links — centre */}
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
-              {regularLinks.map((lnk, i) => (
-                <Link key={`${lnk.label}-${i}`} to={lnk.to} className="desktop-flat-link">
-                  {lnk.label}
-                </Link>
-              ))}
+              {/* Each group's links sit in a row, except a dropdown group, which shows as one menu. */}
+              {items.map((item) => {
+                const links = item.links.filter((lnk) => lnk.variant !== 'button');
+                if (item.desktopDropdown) {
+                  return <NavDropdown key={item.label} label={item.label} links={links} />;
+                }
+                return links.map((lnk) => (
+                  <Link key={`${item.label}-${lnk.to}`} to={lnk.to} className="desktop-flat-link">
+                    {lnk.label}
+                  </Link>
+                ));
+              })}
             </div>
 
             {/* CTA — right */}
@@ -239,17 +248,18 @@ export function CardNav({
               <div className="nav-card-links">
                 {item.links.map((lnk, i) => (
                   lnk.variant === 'button' ? (
-                    <Link
-                      key={`${lnk.label}-${i}`}
-                      to={lnk.to}
-                      aria-label={lnk.ariaLabel}
-                      onClick={closeMenu}
-                      className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-lg
-                                 bg-accent text-white text-sm font-bold hover:bg-accent/90
-                                 transition-colors self-end"
-                    >
-                      {lnk.label}
-                    </Link>
+                    <div key={`${lnk.label}-${i}`} className="nav-card-cta-row">
+                      <Link
+                        to={lnk.to}
+                        aria-label={lnk.ariaLabel}
+                        onClick={closeMenu}
+                        className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-lg
+                                   bg-accent text-white text-sm font-bold hover:bg-accent/90
+                                   transition-colors"
+                      >
+                        {lnk.label}
+                      </Link>
+                    </div>
                   ) : (
                     <Link
                       key={`${lnk.label}-${i}`}

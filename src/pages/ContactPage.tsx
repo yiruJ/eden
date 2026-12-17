@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { Button } from '../components/ui/Button';
 import { SEO } from '../components/SEO';
+import { PhotoHero } from '../components/ui/PhotoHero';
+import contactHeroImg from '../assets/contact.webp';
 import { parentQuestions } from '../data/parentQuestions';
 import { trackConversion } from '../lib/adsTracking';
 
@@ -81,20 +83,19 @@ export function ContactPage() {
         description="Get in touch with Eden Music Academy, located at Shop 24/48 Cooper Street, Strathfield, Sydney. Questions about music lessons, programs, or enrolment? We'd love to help."
         canonical="/contact"
       />
-      {/* Header */}
-      <section className="pt-28 pb-12 px-6 bg-background text-center">
-        <div className="max-w-2xl mx-auto space-y-5">
-          <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-widest">
-            Get in Touch
-          </span>
-          <h1 className="text-5xl lg:text-6xl font-display font-bold text-charcoal leading-tight">
-            Contact Us
-          </h1>
-          <p className="text-lg text-charcoal/65 font-light leading-relaxed">
-            Questions about enrolment, programs, or anything else? We'd love to hear from you.
-          </p>
-        </div>
-      </section>
+      {/* Header: the two violinists' faces sit above the text.
+          Phones crop a square around the girl on the left, since a square can't hold both faces whole. */}
+      <PhotoHero
+        as="h1"
+        priority
+        image={contactHeroImg}
+        alt="Two young violin students smiling with their violins at Eden Music Academy"
+        tag="Get in Touch"
+        title="Contact Us"
+        subtitle="Questions about enrolment, programs, or anything else? We'd love to hear from you."
+        imagePositionClassName="object-[15%_50%] md:object-[50%_40%]"
+        className="md:min-h-[480px] lg:min-h-[520px] md:pt-28"
+      />
 
       {/* Contact info + form */}
       <section className="py-16 px-6 bg-white">
@@ -141,7 +142,7 @@ export function ContactPage() {
               </p>
               <div className="flex gap-3 pt-1">
                 <a
-                  href="https://www.instagram.com/edenm_usic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                  href="https://www.instagram.com/edenmusicacademy/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Eden Music Academy on Instagram"

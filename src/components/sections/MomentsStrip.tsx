@@ -1,21 +1,26 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
-import violinDuet from '../../assets/moments/Img1.webp';
-import celloAndViolin from '../../assets/moments/Img2.webp';
-import groupClass from '../../assets/moments/Img5.webp';
-import teacherDirecting from '../../assets/moments/Img4.webp';
-import oneToOne from '../../assets/moments/Img3.webp';
+// File names are lowercase: Vercel builds on Linux, where Img1 and img1 are different files.
+import studentsAtTable from '../../assets/moments/img1.webp';
+import violinGroup from '../../assets/moments/img2.webp';
+import violinPair from '../../assets/moments/img3.webp';
+import celloSection from '../../assets/moments/img4.webp';
 
-const DRIFT_DESKTOP_PX = 140;
+// How far the row slides left while the strip crosses the screen. Capped by the row's spare width below.
+const DRIFT_DESKTOP_PX = 420;
 const MARQUEE_DURATION = '40s';
 
-type Shot = { src: string; alt: string };
+type Shot = { src: string; alt: string; position?: string };
 
 const shots: Shot[] = [
-  { src: violinDuet, alt: 'Two young violin students playing side by side at Eden Music Academy' },
-  { src: celloAndViolin, alt: 'A young cellist and violinist performing beside the Eden Music Academy banner' },
-  { src: groupClass, alt: 'An Eden Music Academy teacher leading four young string students in a group class' },
-  { src: teacherDirecting, alt: 'An Eden Music Academy teacher directing two young violinists during a performance' },
-  { src: oneToOne, alt: 'An Eden Music Academy teacher playing violin alongside a young student in a lesson' },
+  {
+    src: studentsAtTable,
+    alt: 'Three young students smiling around a table at Eden Music Academy, one holding her violin',
+    // Tall photo: sit the crop low so the students stay in and the empty wall above goes.
+    position: '50% 75%',
+  },
+  { src: violinGroup, alt: 'A group of young violin students smiling with their instruments at an Eden rehearsal' },
+  { src: violinPair, alt: 'Two young violinists playing from sheet music, with cellists behind them in an Eden rehearsal' },
+  { src: celloSection, alt: 'Young cellists playing together in an Eden Music Academy orchestra rehearsal' },
 ];
 
 export function MomentsStrip() {
@@ -112,6 +117,7 @@ function Tile({ shot, index = 0, repeated = false }: { shot: Shot; index?: numbe
         fetchPriority="low"
         decoding="async"
         className="w-full h-full object-cover"
+        style={shot.position ? { objectPosition: shot.position } : undefined}
       />
     </figure>
   );

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { SEO } from '../components/SEO';
 import { Button } from '../components/ui/Button';
+import { PhotoHero } from '../components/ui/PhotoHero';
+import parkingHeroImg from '../assets/parkingHero.webp';
 import entranceMap from '../assets/parking/parkingEntrance.webp';
 import keypadImg from '../assets/parking/intercom.webp';
 import carParkImg from '../assets/parking/carPark.webp';
@@ -78,20 +80,19 @@ export function ParkingPage() {
         canonical="/parking"
       />
 
-      {/* Header */}
-      <section className="pt-28 pb-10 px-6 bg-background text-center">
-        <div className="max-w-2xl mx-auto space-y-5">
-          <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-widest">
-            Getting Here
-          </span>
-          <h1 className="text-5xl lg:text-6xl font-display font-bold text-charcoal leading-tight">
-            Parking
-          </h1>
-          <p className="text-lg text-charcoal/65 font-light leading-relaxed">
-            Street parking is usually quickest. When it is busy, Eden families have three spots in the underground car park.
-          </p>
-        </div>
-      </section>
+      {/* Header: the whiteboard drawings sit above the text, which lands on the students' dark hair.
+          Shorter than the Teachers hero so families reach the steps sooner. */}
+      <PhotoHero
+        as="h1"
+        priority
+        image={parkingHeroImg}
+        alt="Three young students drawing on the whiteboard at Eden Music Academy"
+        tag="Getting Here"
+        title="Parking"
+        subtitle="Eden families have three dedicated spots in the underground car park."
+        imagePositionClassName="object-[50%_50%] md:object-[50%_25%]"
+        className="md:min-h-[480px] lg:min-h-[520px] md:pt-28"
+      />
 
       {/* Step by step */}
       <section className="py-16 sm:py-20 px-6 bg-white">

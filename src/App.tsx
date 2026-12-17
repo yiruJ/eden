@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { lazy, Suspense, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { Layout } from './components/layout/Layout';
@@ -8,7 +8,7 @@ import { ConversionClickTracker } from './components/ConversionClickTracker';
 import { isInternalPath, optOutDevice } from './lib/analytics';
 
 const AboutPage       = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
-const ProgramsPage    = lazy(() => import('./pages/ProgramsPage').then(m => ({ default: m.ProgramsPage })));
+const ProgramPage     = lazy(() => import('./pages/ProgramPage').then(m => ({ default: m.ProgramPage })));
 const InstrumentsPage = lazy(() => import('./pages/InstrumentsPage').then(m => ({ default: m.InstrumentsPage })));
 const TeachersPage    = lazy(() => import('./pages/TeachersPage').then(m => ({ default: m.TeachersPage })));
 const ContactPage     = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
@@ -67,7 +67,9 @@ export default function App() {
               <Route element={<Layout />}>  
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
-                <Route path="/programs" element={<ProgramsPage />} />
+                {/* The old all-programs page is gone: each program has its own page. Old links land on Private Lessons. */}
+                <Route path="/programs" element={<Navigate to="/programs/private-lessons" replace />} />
+                <Route path="/programs/:slug" element={<ProgramPage />} />
                 <Route path="/instruments" element={<InstrumentsPage />} />
                 <Route path="/instruments/:slug" element={<InstrumentsPage />} />
                 <Route path="/teachers" element={<TeachersPage />} />

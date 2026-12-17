@@ -7,6 +7,9 @@ import { FirstLessonSection } from '../components/sections/FirstLessonSection';
 import { ParentQuestions } from '../components/sections/ParentQuestions';
 import { FadeIn } from '../components/ui/FadeIn';
 import { GoogleRatingBadge } from '../components/ui/GoogleRatingBadge';
+import { PhotoHero } from '../components/ui/PhotoHero';
+import { googleReviews } from '../data/googleReviews';
+import trialHeroImg from '../assets/trialBoookingHero.webp';
 import { SEO } from '../components/SEO';
 import { trackConversion } from '../lib/adsTracking';
 
@@ -189,37 +192,36 @@ export function EnrolPage() {
         canonical="/enrol"
       />
 
-      {/* Header */}
-      <FadeIn direction="up" duration={700}>
-        <section className="pt-28 pb-12 px-6 bg-background text-center">
-          <div className="max-w-2xl mx-auto space-y-4">
-            <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-widest">
-              Trial Lesson
-            </span>
-            <h1 className="text-5xl font-display font-bold text-charcoal">Book Your Trial</h1>
-            <p className="text-lg text-charcoal/65 font-light">
-              Just come in, meet your teacher, and see if it feels right.
-            </p>
-            <div className="flex justify-center pt-4">
-              <GoogleRatingBadge rating={5} reviewCount={11} />
-            </div>
-            <p className="text-sm text-charcoal/70">
-              Prefer to call first?{' '}
-              <a
-                href="tel:+61434144955"
-                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 rounded"
-              >
-                +61 434 144 955
-              </a>
-            </p>
-          </div>
-        </section>
-      </FadeIn>
+      {/* Header: the trophies' heads sit above the text; their bases fall into the dark fade. */}
+      <PhotoHero
+        as="h1"
+        priority
+        image={trialHeroImg}
+        alt="Eden Music Academy's 2026 student award trophies, including Most Improved for beginner and advanced students, beside bouquets of flowers"
+        tag="Trial Lesson"
+        title="Book Your Trial"
+        subtitle="Just come in, meet your teacher, and see if it feels right."
+        imagePositionClassName="object-[37%_50%] md:object-[50%_55%]"
+        className="md:min-h-[480px] lg:min-h-[520px] md:pt-28"
+      />
 
       {/* Form */}
       <FadeIn direction="up" delay={100}>
         <section className="pt-10 pb-16 px-4 sm:px-6 bg-white">
           <div className="max-w-2xl mx-auto">
+            {/* Kept right above the form: proof and a way to ask first, without pushing the form further down */}
+            <div className="flex flex-col items-center gap-1 mb-8 text-center">
+              <GoogleRatingBadge rating={googleReviews.rating} reviewCount={googleReviews.count} />
+              <p className="text-sm text-charcoal/70">
+                Prefer to call first?{' '}
+                <a
+                  href="tel:+61434144955"
+                  className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 rounded"
+                >
+                  +61 434 144 955
+                </a>
+              </p>
+            </div>
             <form ref={formRef} onSubmit={(e) => e.preventDefault()} onKeyDown={handleKeyDown} noValidate>
               <Stepper
                 step={step}

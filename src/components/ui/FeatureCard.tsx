@@ -27,11 +27,10 @@ export function FeatureCard({ to, image, title, caption, ariaLabel, className = 
                    group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
 
-      {/* Eden green wash rising from the base. #256448 is as green as the base can go:
-          it keeps the caption at 4.74:1, and the next step brighter drops it under AA. */}
+      {/* Black wash rising from the base, so the white title and caption stay above 4.5:1 on any photo. */}
       <div
         className="absolute inset-x-0 bottom-0 pt-28 pb-6 px-6 flex items-end justify-between gap-4
-                   bg-gradient-to-t from-[#256448]/95 via-primary/45 to-transparent"
+                   bg-gradient-to-t from-black/90 via-black/45 to-transparent"
       >
         <div>
           <h2 className="font-display font-bold text-white text-2xl leading-tight">{title}</h2>

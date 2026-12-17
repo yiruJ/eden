@@ -8,7 +8,11 @@ import lucasImg from '../assets/teachers/lucas.webp';
 import erikImg from '../assets/teachers/erik.webp';
 import elijahImg from '../assets/teachers/elijah.webp';
 import { SEO } from '../components/SEO';
-import { TeacherCard, type Teacher } from '../components/sections/TeacherCard';
+import type { Teacher } from '../components/sections/TeacherCard';
+import { TeacherGrid } from '../components/sections/TeacherGrid';
+import { PhotoHero } from '../components/ui/PhotoHero';
+// The Korean banners (left and far right) are blurred in this copy; teacherHero.webp is the untouched original.
+import teachersHeroImg from '../assets/teachers/teacherHeroBlurred.webp';
 import { CapIcon } from '../components/ui/icons/CapIcon';
 import { ShieldCheckIcon } from '../components/ui/icons/ShieldCheckIcon';
 import { MusicNoteIcon } from '../components/ui/icons/MusicNoteIcon';
@@ -41,7 +45,7 @@ const teachers: Teacher[] = [
   },
   {
     name: 'Rachel Jeong',
-    instruments: ['Cello', 'Piano'],
+    instruments: ['Cello'],
     image: rachelImg,
     bio: 'Rachel is completing her Bachelor of Music Performance at the Sydney Conservatorium under Julian Smiles. A graduate of the Victorian College of the Arts Secondary School, she brings real performance experience, including international touring and radio broadcast work, to every lesson.',
     highlights: [
@@ -101,28 +105,23 @@ export function TeachersPage() {
         description="Meet Eden Music Academy's qualified music teachers — all students of the Sydney Conservatorium of Music. Expert violin, viola, cello & piano tuition in Strathfield."
         canonical="/teachers"
       />
-      {/* Header */}
-      <section className="pt-28 pb-16 px-6 bg-background text-center">
-        <div className="max-w-3xl mx-auto space-y-5">
-          <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-widest">
-            The People Behind Eden
-          </span>
-          <h1 className="text-5xl lg:text-6xl font-display font-bold text-charcoal leading-tight">
-            Meet Our Teachers
-          </h1>
-          <p className="text-lg text-charcoal/65 font-light leading-relaxed max-w-xl mx-auto">
-            Every teacher at Eden brings genuine passion for music and a natural gift for
-            inspiring students to fall in love with playing.
-          </p>
-        </div>
-      </section>
+      {/* The teachers' faces sit 45 to 56% down the photo, above where the text starts. */}
+      <PhotoHero
+        as="h1"
+        priority
+        image={teachersHeroImg}
+        alt="Eden Music Academy teachers performing together at a concert"
+        tag="The People Behind Eden"
+        title="Meet Our Teachers"
+        subtitle="Every teacher at Eden brings genuine passion for music and a natural gift for inspiring students to fall in love with playing."
+        imagePositionClassName="object-[54%_50%] md:object-[54%_100%]"
+        className="md:min-h-[600px] lg:min-h-[680px] md:pt-28"
+      />
 
       {/* Teachers grid */}
-      <section className="pb-24 px-6 bg-background">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-          {teachers.map((teacher) => (
-            <TeacherCard key={teacher.name} {...teacher} />
-          ))}
+      <section className="pt-16 pb-24 px-6 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <TeacherGrid teachers={teachers} />
         </div>
       </section>
 

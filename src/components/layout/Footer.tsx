@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo.png';
+import { programLinks } from '../../data/programs';
 
 const academyLinks = [
   { label: 'About Us', to: '/about' },
-  { label: 'Programs', to: '/programs' },
+  ...programLinks,
   { label: 'Instruments', to: '/instruments' },
   { label: 'Teachers', to: '/teachers' },
 ];
@@ -21,7 +22,8 @@ export function Footer() {
   return (
     <footer className="bg-white border-t border-primary/10 pt-20 pb-10 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        {/* Four columns need about 1,100px for the email, so tablets get a 2×2 grid instead. */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
           <div className="space-y-5">
             <Link to="/" className="flex items-center" aria-label="Eden Music Academy home">
@@ -35,7 +37,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://www.instagram.com/edenm_usic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                href="https://www.instagram.com/edenmusicacademy/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Eden Music Academy on Instagram"
@@ -99,7 +101,10 @@ export function Footer() {
                   className="flex items-start gap-3 text-sm text-charcoal/60 hover:text-primary transition-colors duration-200"
                 >
                   <MailIcon className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
-                  info@edenmusicacademy.com
+                  {/* <wbr> lets a narrow column break the email at the @ rather than widen the page. */}
+                  <span>
+                    info<wbr />@edenmusicacademy.com
+                  </span>
                 </a>
               </li>
               <li>

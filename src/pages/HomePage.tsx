@@ -25,7 +25,7 @@ export function HomePage() {
         <MomentsStrip />
       </FadeIn>
       <FadeIn direction="up" delay={100}>
-        <FirstLessonSection />
+        <FirstLessonSection compact />
       </FadeIn>
       <FadeIn direction="up" delay={100}>
         <Testimonials />

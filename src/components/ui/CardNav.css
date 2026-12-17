@@ -131,6 +131,15 @@
   user-select: none;
 }
 
+/* Tablets show the cards side by side. Equal widths stop a card whose links spread
+   across a row from squeezing its neighbours. */
+@media (min-width: 768px) {
+  .nav-card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 .nav-card-label {
   font-weight: 500;
   font-size: 26px;
@@ -138,11 +147,23 @@
   text-align: right;
 }
 
+/* Links share rows and wrap, right-aligned, so the open menu stays short enough
+   to fit a small phone without scrolling. */
 .nav-card-links {
   display: flex;
-  flex-direction: column;
-  gap: 0;
-  align-items: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: 18px;
+  row-gap: 0;
+}
+
+/* The Book a Trial button keeps a row of its own at the right. */
+.nav-card-cta-row {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .nav-card-link {

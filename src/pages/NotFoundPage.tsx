@@ -23,7 +23,7 @@ export function NotFoundPage() {
               Back to Home
             </Link>
             <Link
-              to="/programs"
+              to="/#programs"
               className="inline-flex items-center justify-center px-6 py-3 rounded-xl border-2 border-primary/20 text-charcoal font-semibold text-sm hover:border-primary/40 transition-all"
             >
               Explore Programs
