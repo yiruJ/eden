@@ -28,22 +28,6 @@ When building any new page or section:
 3. Reimplement it in React + Tailwind (don't paste Stitch HTML directly)
 4. Apply UX UI Pro Max design tokens throughout
 
-## File structure
-src/
-├── components/
-│   ├── layout/     (Navbar, Footer, Layout)
-│   ├── ui/         (Button, Card, SectionHeading)
-│   ├── sections/   (Hero, ProgramCard, TeacherCard, etc)
-│   └── forms/      (EnrolmentForm)
-├── pages/
-│   ├── HomePage.tsx
-│   ├── AboutPage.tsx
-│   ├── ProgramsPage.tsx
-│   ├── IncursionsPage.tsx
-│   └── EnrolPage.tsx
-└── styles/
-    └── globals.css
-
 ## Marketing Skills (MANDATORY)
 - For ANY marketing task — ad copy, keywords, campaign advice, SEO, content, reviews, messaging — you MUST read and apply these files before responding:
   1. `marketingskills/skills/paid-ads/SKILL.md` — for any Google/Meta ads work
