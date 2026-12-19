@@ -1,6 +1,6 @@
 import { Carousel } from '../ui/Carousel';
 import { SectionHeading } from '../ui/SectionHeading';
-import quartetRehearsalImg from '../../assets/programs/chamber/chamber3.webp';
+import ensembleRehearsalImg from '../../assets/community/community1.webp';
 import concertImg from '../../assets/community/community2.webp';
 import familiesImg from '../../assets/moments/img1.webp';
 
@@ -15,8 +15,8 @@ type Pillar = {
 // the performances and the families around them. Ensembles are by invitation once a student is ready, so the copy never says every student joins one.
 const pillars: Pillar[] = [
   {
-    image: quartetRehearsalImg,
-    alt: 'A young string quartet rehearsing beside the Eden Music Academy banner',
+    image: ensembleRehearsalImg,
+    alt: 'Young cellists and violinists rehearsing side by side in an Eden Music Academy ensemble',
     title: 'Friends to play with',
     body: 'When they are ready, students are invited into duets, quartets and the Eden Youth Orchestra, playing alongside like-minded musicians',
   },

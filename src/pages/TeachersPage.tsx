@@ -11,8 +11,8 @@ import { SEO } from '../components/SEO';
 import type { Teacher } from '../components/sections/TeacherCard';
 import { TeacherGrid } from '../components/sections/TeacherGrid';
 import { PhotoHero } from '../components/ui/PhotoHero';
-// The Korean banners (left and far right) are blurred in this copy; teacherHero.webp is the untouched original.
-import teachersHeroImg from '../assets/teachers/teacherHeroBlurred.webp';
+// The teachers performing as a quartet at an Eden concert. Same photo as the homepage teachers card.
+import teachersHeroImg from '../assets/home/teacherHero.jpg';
 import { CapIcon } from '../components/ui/icons/CapIcon';
 import { ShieldCheckIcon } from '../components/ui/icons/ShieldCheckIcon';
 import { MusicNoteIcon } from '../components/ui/icons/MusicNoteIcon';
@@ -105,7 +105,7 @@ export function TeachersPage() {
         description="Meet Eden Music Academy's qualified music teachers — all students of the Sydney Conservatorium of Music. Expert violin, viola, cello & piano tuition in Strathfield."
         canonical="/teachers"
       />
-      {/* The teachers' faces sit 45 to 56% down the photo, above where the text starts. */}
+      {/* Portrait photo: the quartet sits 60 to 72% down it, so both crops keep that band above where the text starts. */}
       <PhotoHero
         as="h1"
         priority
@@ -114,7 +114,7 @@ export function TeachersPage() {
         tag="The People Behind Eden"
         title="Meet Our Teachers"
         subtitle="Every teacher at Eden brings genuine passion for music and a natural gift for inspiring students to fall in love with playing."
-        imagePositionClassName="object-[54%_50%] md:object-[54%_100%]"
+        imagePositionClassName="object-[50%_100%] md:object-[50%_78%]"
         className="md:min-h-[600px] lg:min-h-[680px] md:pt-28"
       />
 

@@ -23,7 +23,7 @@ export function CTABanner() {
         <div className="relative h-56 sm:h-80 lg:h-auto lg:min-h-[520px] lg:order-2">
           <img
             src={studentsImg}
-            alt="Two young violin students smiling with their violins at Eden Music Academy"
+            alt="Two young students in party dresses playing a piano duet at Eden Music Academy"
             width={2304}
             height={1536}
             loading="lazy"

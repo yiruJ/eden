@@ -43,9 +43,10 @@ export interface Program {
   imagePosition?: string;
   /** object-position for the homepage tile (square on phones, 3:2 on desktop). */
   tilePosition?: string;
-  /** 'contain' fits the whole photo in the homepage tile, with a blurred copy filling the space around it.
-      For a wide group photo whose people would be cut off by the tall, narrow desktop tile. */
-  tileFit?: 'cover' | 'contain';
+  /** CSS brightness() for the homepage tile, so the four tiles look equally bright: 1 leaves the photo as it is.
+      Measured, not guessed: each value brings the tile's average perceived lightness (CIE L*), as shown with
+      its dark wash, to the average of the four. Re-measure all four if a tile photo or its position changes. */
+  tileBrightness?: number;
   featured?: boolean;
   /** Shows the private lesson price table under the program. */
   showPricing?: boolean;
@@ -96,6 +97,7 @@ export const programs: Program[] = [
       },
     ],
     tilePosition: '45% 50%',
+    tileBrightness: 1.03,
     showPricing: true,
     seoTitle: 'Eden Music Academy: Private Piano, Violin, Viola & Cello Lessons in Sydney',
     seoDescription:
@@ -108,7 +110,8 @@ export const programs: Program[] = [
     description:
       'Duets and quartets that rehearse together through the term. Teachers group students of a similar level, and we recommend it alongside private lessons.',
     highlights: ['Duets and quartets, matched by level', 'For students who already play', '8-week sessions each term'],
-    image: chamber1,
+    // The homepage tile: the studio quartet beside the Eden banner. The page keeps chamber1 as its large photo.
+    image: chamber3,
     gallery: [
       {
         src: chamber1,
@@ -138,9 +141,10 @@ export const programs: Program[] = [
         label: 'Piano duet',
       },
     ],
-    tilePosition: '55% 50%',
-    // The quartet spans most of the photo, so the narrow desktop tile only fit two of the four players.
-    tileFit: 'contain',
+    // The quartet spans two thirds of the photo but the narrow desktop tile shows 60% of its width.
+    // Nudged left to keep the cellist's face, who looks at the camera; the violinist on the right is in profile.
+    tilePosition: '44% 50%',
+    tileBrightness: 1.07,
     featured: true,
     seoTitle: 'Eden Music Academy: Chamber Music Groups in Sydney',
     seoDescription:
@@ -151,6 +155,8 @@ export const programs: Program[] = [
     title: 'Orchestra',
     // Copy left out until the orchestra program is confirmed.
     image: orchestra2,
+    // The big grey wall makes this the brightest of the four tiles, so it comes down.
+    tileBrightness: 0.9,
     gallery: [
       {
         src: orchestra2,
@@ -190,6 +196,7 @@ export const programs: Program[] = [
     // Copy left out for now.
     image: theoryImg,
     tilePosition: '40% 50%',
+    tileBrightness: 1.03,
     seoTitle: 'Eden Music Academy: Music Theory in Sydney',
     seoDescription: 'Music theory at Eden Music Academy in Strathfield, Sydney. Get in touch to find out more.',
   },

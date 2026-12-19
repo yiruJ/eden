@@ -9,7 +9,8 @@ const mobileNavItems = [
     textColor: '#ffffff',
     links: [
       { label: 'Contact', to: '/contact' },
-      { label: 'Policies & Terms', to: '/privacy' },
+      // Last in the desktop bar, after the About Us menu; on phones it stays in this card.
+      { label: 'Policies & Terms', to: '/privacy', desktopLast: true },
     ],
   },
   {
@@ -22,17 +23,26 @@ const mobileNavItems = [
     desktopDropdown: true,
   },
   {
-    // A dropdown on desktop too, so the "Life at Eden" label shows on every page and hints at the community.
-    // Gallery joins this group once its page exists.
-    label: 'Life at Eden',
+    // A dropdown on desktop too, so the "About Us" label shows on every page.
+    label: 'About Us',
     bgColor: '#E8D5B0',
     textColor: '#1a1a1a',
     links: [
-      { label: 'About Us', to: '/about' },
+      { label: 'About Eden', to: '/about' },
+      { label: 'Meet the Team', to: '/team' },
       { label: 'Teachers', to: '/teachers' },
       { label: 'Our Studio', to: '/studio' },
     ],
     desktopDropdown: true,
+  },
+  {
+    // Its own link, not part of a menu: desktop shows it after About Us, just before Policies & Terms.
+    // Phones give it a full-width row of its own under the cards.
+    label: 'Gallery',
+    bgColor: '#ffffff',
+    textColor: '#1a1a1a',
+    links: [{ label: 'Gallery', to: '/gallery' }],
+    standalone: true,
   },
 ];
 

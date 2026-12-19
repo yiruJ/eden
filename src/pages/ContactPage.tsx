@@ -83,18 +83,20 @@ export function ContactPage() {
         description="Get in touch with Eden Music Academy, located at Shop 24/48 Cooper Street, Strathfield, Sydney. Questions about music lessons, programs, or enrolment? We'd love to help."
         canonical="/contact"
       />
-      {/* Header: the two violinists' faces sit above the text.
-          Phones crop a square around the girl on the left, since a square can't hold both faces whole. */}
+      {/* Header: two girls at the piano, seen from behind. Phones crop a square that still holds both of them. */}
       <PhotoHero
         as="h1"
         priority
         image={contactHeroImg}
-        alt="Two young violin students smiling with their violins at Eden Music Academy"
+        alt="Two young students in party dresses playing a piano duet at Eden Music Academy"
         tag="Get in Touch"
         title="Contact Us"
         subtitle="Questions about enrolment, programs, or anything else? We'd love to hear from you."
-        imagePositionClassName="object-[15%_50%] md:object-[50%_40%]"
-        className="md:min-h-[480px] lg:min-h-[520px] md:pt-28"
+        // md and up: the photo already spans the full width, so the only way to show more of it is a taller hero.
+        // It grows with the screen width but stops at 85% of the window height, so the form still shows below it.
+        // The crop sits low, so both girls stay between the navbar and the heading.
+        imagePositionClassName="object-[15%_50%] md:object-[50%_85%]"
+        className="md:min-h-[clamp(540px,54vw,min(860px,85vh))] md:pt-28"
       />
 
       {/* Contact info + form */}

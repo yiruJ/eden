@@ -3,11 +3,13 @@ import logo from '../../assets/home/logo.png';
 import { programLinks } from '../../data/programs';
 
 const academyLinks = [
-  { label: 'About Us', to: '/about' },
+  { label: 'About Eden', to: '/about' },
+  { label: 'Meet the Team', to: '/team' },
   ...programLinks,
   { label: 'Instruments', to: '/instruments' },
   { label: 'Teachers', to: '/teachers' },
   { label: 'Our Studio', to: '/studio' },
+  { label: 'Gallery', to: '/gallery' },
 ];
 
 const supportLinks = [

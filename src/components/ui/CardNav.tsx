@@ -10,6 +10,8 @@ interface NavLink {
   label: string;
   to: string;
   ariaLabel?: string;
+  /** On desktop, move this link out of its group to the end of the bar. Mobile keeps it in its card. */
+  desktopLast?: boolean;
 }
 
 interface NavItem {
@@ -19,6 +21,8 @@ interface NavItem {
   links: NavLink[];
   /** On desktop, show this group as one dropdown under its label instead of separate links. */
   desktopDropdown?: boolean;
+  /** A link that stands alone rather than in a group: a plain link on desktop, a full-width row in the phone menu. */
+  standalone?: boolean;
 }
 
 interface CardNavProps {
@@ -188,12 +192,22 @@ export function CardNav({
                 if (item.desktopDropdown) {
                   return <NavDropdown key={item.label} label={item.label} links={item.links} />;
                 }
-                return item.links.map((lnk) => (
-                  <Link key={`${item.label}-${lnk.to}`} to={lnk.to} className="desktop-flat-link">
+                return item.links
+                  .filter((lnk) => !lnk.desktopLast)
+                  .map((lnk) => (
+                    <Link key={`${item.label}-${lnk.to}`} to={lnk.to} className="desktop-flat-link">
+                      {lnk.label}
+                    </Link>
+                  ));
+              })}
+              {items
+                .flatMap((item) => item.links)
+                .filter((lnk) => lnk.desktopLast)
+                .map((lnk) => (
+                  <Link key={`last-${lnk.to}`} to={lnk.to} className="desktop-flat-link">
                     {lnk.label}
                   </Link>
-                ));
-              })}
+                ))}
             </div>
 
             {/* CTA — right */}
@@ -209,7 +223,8 @@ export function CardNav({
   }
 
   // ── Mobile layout ──────────────────────────────────────────────────────────
-  const cardItems = items.slice(0, 3);
+  const cardItems = items.filter((item) => !item.standalone);
+  const standaloneLinks = items.filter((item) => item.standalone).flatMap((item) => item.links);
 
   return (
     <div className={`card-nav-container ${className}`}>
@@ -259,12 +274,27 @@ export function CardNav({
             </div>
           ))}
 
+          {/* Standalone links (Gallery) get a row each, after the cards and before booking. */}
+          {standaloneLinks.map((lnk, i) => (
+            <Link
+              key={lnk.to}
+              to={lnk.to}
+              aria-label={lnk.ariaLabel}
+              onClick={closeMenu}
+              className="nav-card-row"
+              ref={(el) => { cardsRef.current[cardItems.length + i] = el; }}
+            >
+              {lnk.label}
+              <ArrowUpRightIcon className="nav-card-row-icon" />
+            </Link>
+          ))}
+
           {/* Booking gets a section of its own, last, so it reads as the next step after browsing. */}
           <Link
             to={ctaTo}
             onClick={closeMenu}
             className="nav-card-cta"
-            ref={(el) => { cardsRef.current[cardItems.length] = el; }}
+            ref={(el) => { cardsRef.current[cardItems.length + standaloneLinks.length] = el; }}
           >
             {ctaLabel}
             <ArrowRightIcon className="nav-card-cta-icon" />

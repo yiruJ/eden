@@ -15,6 +15,8 @@ const ContactPage     = lazy(() => import('./pages/ContactPage').then(m => ({ de
 const EnrolPage       = lazy(() => import('./pages/EnrolPage').then(m => ({ default: m.EnrolPage })));
 const ParkingPage     = lazy(() => import('./pages/ParkingPage').then(m => ({ default: m.ParkingPage })));
 const StudioPage      = lazy(() => import('./pages/StudioPage').then(m => ({ default: m.StudioPage })));
+const TeamPage        = lazy(() => import('./pages/TeamPage').then(m => ({ default: m.TeamPage })));
+const GalleryPage     = lazy(() => import('./pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
 const PrivacyPage     = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const ThankYouPage    = lazy(() => import('./pages/ThankYouPage').then(m => ({ default: m.ThankYouPage })));
 const NotFoundPage    = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
@@ -68,6 +70,7 @@ export default function App() {
               <Route element={<Layout />}>  
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/team" element={<TeamPage />} />
                 {/* The old all-programs page is gone: each program has its own page. Old links land on Private Lessons. */}
                 <Route path="/programs" element={<Navigate to="/programs/private-lessons" replace />} />
                 <Route path="/programs/:slug" element={<ProgramPage />} />
@@ -75,6 +78,7 @@ export default function App() {
                 <Route path="/instruments/:slug" element={<InstrumentsPage />} />
                 <Route path="/teachers" element={<TeachersPage />} />
                 <Route path="/studio" element={<StudioPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/enrol" element={<EnrolPage />} />
                 <Route path="/thank-you" element={<ThankYouPage />} />

@@ -139,16 +139,13 @@ export function Hero() {
                 className="flex flex-col sm:flex-row gap-3 sm:gap-4 group-focus-within:!opacity-100 group-focus-within:![transform:none] group-focus-within:![pointer-events:auto]"
               >
                 <Link to="/enrol" className="block">
-                  {/* Black and white only, no brand green: black fill, white text, white border so it stands out on the
-                      dark photo. On hover (or keyboard focus) it fills white with black text and the arrow nudges right:
-                      colour and a small move, nothing that resizes it. */}
+                  {/* Same style as Explore Teachers beside it: clear, white text, faint white border that brightens on hover. */}
                   <Button
-                    variant="primary"
+                    variant="ghost"
                     size="lg"
-                    className="group/btn w-full sm:w-auto border-2 border-white !bg-charcoal focus:!ring-white hover:!bg-white hover:!text-charcoal focus-visible:!bg-white focus-visible:!text-charcoal"
+                    className="w-full sm:w-auto !text-white !border-white/35 hover:!border-white/70 backdrop-blur-sm"
                   >
                     Book a Trial Lesson
-                    <ArrowRightIcon />
                   </Button>
                 </Link>
                 <Link to="/teachers" className="hidden sm:block">
@@ -162,6 +159,11 @@ export function Hero() {
                 </Link>
               </motion.div>
             </div>
+
+            {/* Photo caption, in the bottom padding below the content so it never overlaps the quote or buttons. */}
+            <p className="absolute right-6 bottom-3 sm:bottom-5 lg:bottom-8 text-xs sm:text-sm text-white/70">
+              - 2026 Eden Youth Orchestra Performance
+            </p>
           </div>
         </div>
       </div>
@@ -193,14 +195,6 @@ function RevealPoint({ index, progress, reduceMotion, icon, children }: RevealPo
       </span>
       <span className="font-display text-white text-[clamp(1rem,4vw,1.125rem)] leading-snug">{children}</span>
     </motion.li>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-    </svg>
   );
 }
 

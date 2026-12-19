@@ -194,13 +194,49 @@
   flex-shrink: 0;
 }
 
-/* Tablets: the three cards share a row and the booking section wraps to a full-width row below. */
+/* A link that stands alone (Gallery): a full-width row between the cards and Book a Trial.
+   Same size and weight as a card's label, on white so it reads as its own place. */
+.nav-card-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 8px 20px;
+  border-radius: calc(0.75rem - 0.2rem);
+  background-color: #ffffff;
+  color: #1a1a1a;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.nav-card-row:hover {
+  opacity: 0.75;
+}
+
+.nav-card-row:focus-visible {
+  outline: 2px solid #4aaf81;
+  outline-offset: 2px;
+}
+
+.nav-card-row-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Tablets: the three cards share a row; Gallery and the booking section each wrap to a full-width row below. */
 @media (min-width: 768px) {
   .card-nav-content {
     flex-wrap: wrap;
     align-content: flex-start;
   }
 
+  .nav-card-row,
   .nav-card-cta {
     flex-basis: 100%;
   }

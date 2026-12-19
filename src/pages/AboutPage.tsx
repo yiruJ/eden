@@ -1,33 +1,8 @@
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { CTABanner } from '../components/sections/CTABanner';
 import { FadeIn } from '../components/ui/FadeIn';
-import aboutImg from '../assets/home/about.webp';
-import teamHeroImg from '../assets/team/teamHero.webp';
-import { PhotoHero } from '../components/ui/PhotoHero';
+import aboutImg from '../assets/aboutEden/about1.webp';
 import { SEO } from '../components/SEO';
-
-const team = [
-  {
-    name: 'Yiru Jang',
-    role: 'Co-Founder & Director',
-    bio: 'Yiru oversees all administration and business operations at Eden, ensuring every student benefits from a high-quality environment and a well-crafted curriculum. His leadership keeps Eden running with purpose and care.',
-  },
-  {
-    name: 'Dylan Lee',
-    role: 'Co-Founder & Violin / Viola Teacher',
-    bio: 'Dylan\'s dual expertise in violin and viola gives students a rich perspective on string playing and ensemble musicianship.',
-  },
-  {
-    name: 'Elina Baek',
-    role: 'Marketing Coordinator',
-    bio: 'Elina looks after how Eden shares its news with families, from social media to concert announcements.',
-  },
-  {
-    name: 'Chelsea Kwon',
-    role: 'Receptionist',
-    bio: 'Chelsea is often the first person families speak to, helping with enquiries, scheduling and anything else they need.',
-  },
-];
 
 const values = [
   {
@@ -78,11 +53,12 @@ export function AboutPage() {
               The green block behind sits 20px right, inside the section's 24px side padding. */}
           <div className="relative">
             <div className="absolute inset-0 bg-primary/8 rounded-3xl translate-x-5 translate-y-5" />
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]">
               <img
                 src={aboutImg}
-                alt="Three young students smiling around a table at Eden Music Academy, one holding her violin"
-                className="w-full h-full object-cover object-[25%_50%]"
+                alt="Two presenters holding award trophies in front of the Eden Music Academy student orchestra at a concert"
+                // Portrait box so most of the tall photo shows; anchored to the bottom so the presenters' feet and the orchestra stay in.
+                className="w-full h-full object-cover object-[50%_100%]"
               />
             </div>
           </div>
@@ -105,35 +81,6 @@ export function AboutPage() {
                 <div className="w-10 h-1 bg-accent rounded-full mb-6" />
                 <h3 className="text-xl font-display font-bold text-charcoal mb-3">{title}</h3>
                 <p className="text-charcoal/60 text-sm leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      </FadeIn>
-
-      {/* Team: the heading sits over the concert photo, with the team cards below it.
-          The photographer's head is 20 to 40% down the photo, so md: shows it from near the top. */}
-      <FadeIn direction="up" delay={100}>
-      <PhotoHero
-        image={teamHeroImg}
-        alt="Photographing the Eden Music Academy student orchestra from the audience at a concert"
-        tag="The People Behind Eden"
-        title="Meet the Team"
-        subtitle="Qualified, passionate, and genuinely invested in your musical growth."
-        imagePositionClassName="object-[45%_50%] md:object-[50%_30%]"
-        className="md:min-h-[480px] lg:min-h-[520px] md:pt-16"
-      />
-      <section className="py-16 px-6 bg-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {team.map(({ name, role, bio }) => (
-              <div key={name} className="bg-white rounded-2xl p-6 border border-primary/8 space-y-4">
-                <div>
-                  <h3 className="font-display font-bold text-charcoal">{name}</h3>
-                  <p className="text-xs text-accent font-semibold uppercase tracking-wider mt-0.5">{role}</p>
-                </div>
-                <p className="text-sm text-charcoal/60 leading-relaxed">{bio}</p>
               </div>
             ))}
           </div>
