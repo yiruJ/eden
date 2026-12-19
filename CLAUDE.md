@@ -12,8 +12,8 @@ No "add your content here". Actual components I can ship.
 - Read .claude/skills/ui-ux-pro-max/ before any UI work
 - Run design system search before building any component
 - Colours (sourced from Canva brand kit "Eden"):
-  - Primary: #4aaf81 (green — main brand colour)
-  - Accent: #ec2f44 (red — from logo, use for CTAs and key highlights only)
+  - Primary: #4aaf81 (green — main brand colour). Used for every green, including all solid buttons and CTAs ("Book a Trial" too). White text on it is 2.7:1, below WCAG AA: Yiru chose the brand green over a darker shade on 19 Dec 2026, so don't add a darker green
+  - Accent: #ec2f44 (red — from logo). Small decorative highlights only (dots, underline bars, labels) and error messages. Never for buttons: red reads as danger
   - Background: #FAF8F4 (warm off-white — preferred over pure white for web warmth)
   - Secondary Surface: #eef6f1 (light mint — alternating section backgrounds)
   - Text: #1a1a1a (near black)

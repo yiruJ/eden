@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { SEO } from '../components/SEO';
 import { Button } from '../components/ui/Button';
 import { PhotoHero } from '../components/ui/PhotoHero';
-import parkingHeroImg from '../assets/parkingHero.webp';
+import parkingHeroImg from '../assets/home/parkingHero.webp';
 import entranceMap from '../assets/parking/parkingEntrance.webp';
 import keypadImg from '../assets/parking/intercom.webp';
 import carParkImg from '../assets/parking/carPark.webp';

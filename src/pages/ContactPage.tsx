@@ -4,7 +4,7 @@ import emailjs from '@emailjs/browser';
 import { Button } from '../components/ui/Button';
 import { SEO } from '../components/SEO';
 import { PhotoHero } from '../components/ui/PhotoHero';
-import contactHeroImg from '../assets/contact.webp';
+import contactHeroImg from '../assets/home/contact.webp';
 import { parentQuestions } from '../data/parentQuestions';
 import { trackConversion } from '../lib/adsTracking';
 

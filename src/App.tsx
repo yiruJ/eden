@@ -14,6 +14,7 @@ const TeachersPage    = lazy(() => import('./pages/TeachersPage').then(m => ({ d
 const ContactPage     = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const EnrolPage       = lazy(() => import('./pages/EnrolPage').then(m => ({ default: m.EnrolPage })));
 const ParkingPage     = lazy(() => import('./pages/ParkingPage').then(m => ({ default: m.ParkingPage })));
+const StudioPage      = lazy(() => import('./pages/StudioPage').then(m => ({ default: m.StudioPage })));
 const PrivacyPage     = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 const ThankYouPage    = lazy(() => import('./pages/ThankYouPage').then(m => ({ default: m.ThankYouPage })));
 const NotFoundPage    = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
@@ -73,6 +74,7 @@ export default function App() {
                 <Route path="/instruments" element={<InstrumentsPage />} />
                 <Route path="/instruments/:slug" element={<InstrumentsPage />} />
                 <Route path="/teachers" element={<TeachersPage />} />
+                <Route path="/studio" element={<StudioPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/enrol" element={<EnrolPage />} />
                 <Route path="/thank-you" element={<ThankYouPage />} />

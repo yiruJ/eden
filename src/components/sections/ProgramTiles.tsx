@@ -23,21 +23,32 @@ export function ProgramTiles({ className = '', layout = 'grid' }: ProgramTilesPr
       role="list"
       className={`grid ${layoutClasses[layout]} gap-0.5 overflow-hidden bg-white shadow-md ${className}`}
     >
-      {programs.map(({ slug, title, image, tilePosition }) => (
+      {programs.map(({ slug, title, image, tilePosition, tileFit = 'cover' }) => (
         <li key={slug} className="relative min-h-0">
           <Link
             to={`/programs/${slug}`}
             className="group absolute inset-0 block cursor-pointer overflow-hidden bg-charcoal
                        focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white"
           >
+            {/* Zoomed out: a blurred, enlarged copy fills the tile behind the whole photo, so there are no empty bars. */}
+            {tileFit === 'contain' && (
+              <img
+                src={image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover scale-125 blur-xl"
+              />
+            )}
+
             {/* Decorative: the program name below is the link's text. */}
             <img
               src={image}
               alt=""
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500
-                         group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className={`absolute inset-0 h-full w-full ${tileFit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500
+                         group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
               style={tilePosition ? { objectPosition: tilePosition } : undefined}
             />
 

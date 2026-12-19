@@ -6,7 +6,7 @@ export const parentQuestions = [
   },
   {
     q: 'Is my child too young?',
-    a: 'We teach children from age 4. At that age a 30 minute lesson is usually the right length, and we usually suggest piano or violin to start. The trial is a simple way to see how your child takes to it.',
+    a: 'We teach children from age 3. At that age a 30 minute lesson is usually the right length, and we usually suggest piano or violin to start. The trial is a simple way to see how your child takes to it.',
   },
   {
     q: 'I don\'t want to have to fight with my child over practising',

@@ -43,6 +43,9 @@ export interface Program {
   imagePosition?: string;
   /** object-position for the homepage tile (square on phones, 3:2 on desktop). */
   tilePosition?: string;
+  /** 'contain' fits the whole photo in the homepage tile, with a blurred copy filling the space around it.
+      For a wide group photo whose people would be cut off by the tall, narrow desktop tile. */
+  tileFit?: 'cover' | 'contain';
   featured?: boolean;
   /** Shows the private lesson price table under the program. */
   showPricing?: boolean;
@@ -136,6 +139,8 @@ export const programs: Program[] = [
       },
     ],
     tilePosition: '55% 50%',
+    // The quartet spans most of the photo, so the narrow desktop tile only fit two of the four players.
+    tileFit: 'contain',
     featured: true,
     seoTitle: 'Eden Music Academy: Chamber Music Groups in Sydney',
     seoDescription:
@@ -145,18 +150,18 @@ export const programs: Program[] = [
     slug: 'orchestra',
     title: 'Orchestra',
     // Copy left out until the orchestra program is confirmed.
-    image: orchestra1,
+    image: orchestra2,
     gallery: [
+      {
+        src: orchestra2,
+        alt: 'An Eden Music Academy teacher conducting a full student string orchestra at rehearsal',
+        label: 'Full orchestra rehearsal',
+      },
       {
         src: orchestra1,
         alt: 'An Eden Music Academy teacher conducting the student orchestra in concert, seen from the audience',
         label: 'Concert night',
         position: '55% 50%',
-      },
-      {
-        src: orchestra2,
-        alt: 'An Eden Music Academy teacher conducting a full student string orchestra at rehearsal',
-        label: 'Full orchestra rehearsal',
       },
       {
         src: orchestra3,

@@ -14,7 +14,7 @@ const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
   ghost:
     'border-2 border-primary/25 hover:border-primary/50 text-charcoal bg-transparent focus:ring-primary',
   enrol:
-    'bg-rose-700 hover:bg-rose-800 text-white shadow-sm focus:ring-rose-700',
+    'bg-primary hover:bg-primary/90 text-white shadow-sm focus:ring-primary',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {

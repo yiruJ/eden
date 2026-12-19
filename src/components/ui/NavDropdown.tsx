@@ -97,7 +97,7 @@ export function NavDropdown({ label, links }: NavDropdownProps) {
                 to={to}
                 onClick={() => setOpen(false)}
                 className="block whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium text-charcoal
-                           transition-colors duration-200 hover:bg-primary/10 hover:text-[#2f7d5b]
+                           transition-colors duration-200 hover:bg-primary/10 hover:text-primary
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 {linkLabel}

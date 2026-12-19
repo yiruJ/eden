@@ -55,14 +55,15 @@ const shots: Shot[] = [
 
 export function FacilitySection() {
   return (
-    <section className="pt-12 md:pt-16 pb-10 px-6 bg-surface">
+    // The whole of the /studio page, so the heading is its h1 and the top padding clears the fixed navbar.
+    <section className="pt-28 md:pt-32 pb-16 px-6 bg-surface">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <div className="mb-8 md:mb-12 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-charcoal leading-tight">
+          <h1 className="text-4xl lg:text-5xl font-display font-bold text-charcoal leading-tight">
             A space built for music
-          </h2>
+          </h1>
           <p className="text-charcoal/60 font-light max-w-xl">
             Our dedicated studio in Strathfield gives every student a calm, focused
             environment to learn, practise, and grow.

@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 
 import { gsap } from 'gsap';
 import { NavDropdown } from './NavDropdown';
+import { ArrowRightIcon } from './icons/ArrowRightIcon';
 import './CardNav.css';
 
 interface NavLink {
   label: string;
   to: string;
   ariaLabel?: string;
-  variant?: 'link' | 'button';
 }
 
 interface NavItem {
@@ -28,6 +28,7 @@ interface CardNavProps {
   className?: string;
   ease?: string;
   baseColor?: string;
+  /** The booking button: right of the bar on desktop, its own section under the cards on mobile. */
   ctaLabel?: string;
   ctaTo?: string;
 }
@@ -56,7 +57,7 @@ export function CardNav({
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
   );
   const navRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const cardsRef = useRef<(HTMLElement | null)[]>([]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   // Track desktop breakpoint
@@ -166,9 +167,6 @@ export function CardNav({
 
   // ── Desktop layout ─────────────────────────────────────────────────────────
   if (isDesktop) {
-    const allLinks = items.flatMap((item) => item.links);
-    const ctaLink = allLinks.find((lnk) => lnk.variant === 'button');
-
     return (
       <div className={`card-nav-container ${className}`}>
         <nav
@@ -187,11 +185,10 @@ export function CardNav({
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
               {/* Each group's links sit in a row, except a dropdown group, which shows as one menu. */}
               {items.map((item) => {
-                const links = item.links.filter((lnk) => lnk.variant !== 'button');
                 if (item.desktopDropdown) {
-                  return <NavDropdown key={item.label} label={item.label} links={links} />;
+                  return <NavDropdown key={item.label} label={item.label} links={item.links} />;
                 }
-                return links.map((lnk) => (
+                return item.links.map((lnk) => (
                   <Link key={`${item.label}-${lnk.to}`} to={lnk.to} className="desktop-flat-link">
                     {lnk.label}
                   </Link>
@@ -201,11 +198,9 @@ export function CardNav({
 
             {/* CTA — right */}
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-              {ctaLink && (
-                <Link to={ctaLink.to} className="desktop-flat-btn">
-                  {ctaLink.label}
-                </Link>
-              )}
+              <Link to={ctaTo} className="desktop-flat-btn">
+                {ctaLabel}
+              </Link>
             </div>
           </div>
         </nav>
@@ -213,7 +208,9 @@ export function CardNav({
     );
   }
 
-  // ── Mobile layout (unchanged) ───────────────────────────────────────────────
+  // ── Mobile layout ──────────────────────────────────────────────────────────
+  const cardItems = items.slice(0, 3);
+
   return (
     <div className={`card-nav-container ${className}`}>
       <nav ref={navRef} className={`card-nav ${isExpanded ? 'open' : ''}`} style={{ backgroundColor: baseColor }}>
@@ -237,7 +234,7 @@ export function CardNav({
         </div>
 
         <div className="card-nav-content" aria-hidden={!isExpanded}>
-          {items.slice(0, 3).map((item, idx) => (
+          {cardItems.map((item, idx) => (
             <div
               key={`${item.label}-${idx}`}
               className="nav-card"
@@ -247,35 +244,31 @@ export function CardNav({
               <div className="nav-card-label">{item.label}</div>
               <div className="nav-card-links">
                 {item.links.map((lnk, i) => (
-                  lnk.variant === 'button' ? (
-                    <div key={`${lnk.label}-${i}`} className="nav-card-cta-row">
-                      <Link
-                        to={lnk.to}
-                        aria-label={lnk.ariaLabel}
-                        onClick={closeMenu}
-                        className="mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-lg
-                                   bg-accent text-white text-sm font-bold hover:bg-accent/90
-                                   transition-colors"
-                      >
-                        {lnk.label}
-                      </Link>
-                    </div>
-                  ) : (
-                    <Link
-                      key={`${lnk.label}-${i}`}
-                      className="nav-card-link"
-                      to={lnk.to}
-                      aria-label={lnk.ariaLabel}
-                      onClick={closeMenu}
-                    >
-                      <ArrowUpRightIcon className="nav-card-link-icon" />
-                      {lnk.label}
-                    </Link>
-                  )
+                  <Link
+                    key={`${lnk.label}-${i}`}
+                    className="nav-card-link"
+                    to={lnk.to}
+                    aria-label={lnk.ariaLabel}
+                    onClick={closeMenu}
+                  >
+                    <ArrowUpRightIcon className="nav-card-link-icon" />
+                    {lnk.label}
+                  </Link>
                 ))}
               </div>
             </div>
           ))}
+
+          {/* Booking gets a section of its own, last, so it reads as the next step after browsing. */}
+          <Link
+            to={ctaTo}
+            onClick={closeMenu}
+            className="nav-card-cta"
+            ref={(el) => { cardsRef.current[cardItems.length] = el; }}
+          >
+            {ctaLabel}
+            <ArrowRightIcon className="nav-card-cta-icon" />
+          </Link>
         </div>
       </nav>
     </div>

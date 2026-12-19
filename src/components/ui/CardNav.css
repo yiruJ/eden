@@ -159,11 +159,51 @@
   row-gap: 0;
 }
 
-/* The Book a Trial button keeps a row of its own at the right. */
-.nav-card-cta-row {
-  flex-basis: 100%;
+/* Book a Trial: its own section under the cards, styled as one big button.
+   #4aaf81 is the Eden green; #44a177 is its hover. */
+.nav-card-cta {
+  flex: 0 0 auto;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: calc(0.75rem - 0.2rem);
+  background-color: #4aaf81;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.nav-card-cta:hover {
+  background-color: #44a177;
+}
+
+.nav-card-cta:focus-visible {
+  outline: 2px solid #4aaf81;
+  outline-offset: 2px;
+}
+
+.nav-card-cta-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Tablets: the three cards share a row and the booking section wraps to a full-width row below. */
+@media (min-width: 768px) {
+  .card-nav-content {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+
+  .nav-card-cta {
+    flex-basis: 100%;
+  }
 }
 
 .nav-card-link {
@@ -235,7 +275,7 @@
   justify-content: center;
   padding: 8px 18px;
   border-radius: 8px;
-  background-color: #ec2f44;
+  background-color: #4aaf81;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
@@ -243,18 +283,18 @@
   white-space: nowrap;
   cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
-  box-shadow: 0 2px 8px rgba(236, 47, 68, 0.25);
+  box-shadow: 0 2px 8px rgba(74, 175, 129, 0.25);
 }
 
 .desktop-flat-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(236, 47, 68, 0.35);
-  background-color: #d42a3d;
+  box-shadow: 0 6px 16px rgba(74, 175, 129, 0.35);
+  background-color: #44a177;
 }
 
 .desktop-flat-btn:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(236, 47, 68, 0.25);
+  box-shadow: 0 2px 8px rgba(74, 175, 129, 0.25);
 }
 
 /* ── Mobile: attach nav flush to the top edge instead of floating ── */
@@ -280,7 +320,7 @@
 }
 
 .desktop-flat-btn:focus-visible {
-  outline: 2px solid #ec2f44;
+  outline: 2px solid #4aaf81;
   outline-offset: 4px;
 }
 

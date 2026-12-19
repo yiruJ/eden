@@ -10,7 +10,7 @@ export function InstrumentsPage() {
     <>
       <SEO
         title="Choose an Instrument: Piano, Violin, Viola & Cello | Eden Music Academy"
-        description="Not sure which instrument to start? Compare piano, violin, viola and cello lessons at Eden Music Academy, Strathfield. Sydney Conservatorium-trained teachers, ages 4+."
+        description="Not sure which instrument to start? Compare piano, violin, viola and cello lessons at Eden Music Academy, Strathfield. Sydney Conservatorium-trained teachers, ages 3+."
         canonical="/instruments"
       />
       {/* Header */}

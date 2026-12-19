@@ -1,5 +1,5 @@
 import { CardNav } from '../ui/CardNav';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/home/logo.png';
 import { programLinks } from '../../data/programs';
 
 const mobileNavItems = [
@@ -9,9 +9,7 @@ const mobileNavItems = [
     textColor: '#ffffff',
     links: [
       { label: 'Contact', to: '/contact' },
-      { label: 'Parking', to: '/parking' },
       { label: 'Policies & Terms', to: '/privacy' },
-      { label: 'Book a Trial', to: '/enrol', variant: 'button' as const },
     ],
   },
   {
@@ -32,6 +30,7 @@ const mobileNavItems = [
     links: [
       { label: 'About Us', to: '/about' },
       { label: 'Teachers', to: '/teachers' },
+      { label: 'Our Studio', to: '/studio' },
     ],
     desktopDropdown: true,
   },
@@ -45,6 +44,8 @@ export function Navbar() {
       logoAlt="Eden Music Academy"
       items={mobileNavItems}
       baseColor="#EAF2E8"
+      ctaLabel="Book a Trial"
+      ctaTo="/enrol"
     />
   );
 }

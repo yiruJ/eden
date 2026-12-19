@@ -9,7 +9,7 @@ import { FadeIn } from '../components/ui/FadeIn';
 import { GoogleRatingBadge } from '../components/ui/GoogleRatingBadge';
 import { PhotoHero } from '../components/ui/PhotoHero';
 import { googleReviews } from '../data/googleReviews';
-import trialHeroImg from '../assets/trialBoookingHero.webp';
+import trialHeroImg from '../assets/home/trialBoookingHero.webp';
 import { SEO } from '../components/SEO';
 import { trackConversion } from '../lib/adsTracking';
 
@@ -200,7 +200,7 @@ export function EnrolPage() {
         alt="Eden Music Academy's 2026 student award trophies, including Most Improved for beginner and advanced students, beside bouquets of flowers"
         tag="Trial Lesson"
         title="Book Your Trial"
-        subtitle="Just come in, meet your teacher, and see if it feels right."
+        subtitle="All trial lessons are 30 minutes and includes free consultation."
         imagePositionClassName="object-[37%_50%] md:object-[50%_55%]"
         className="md:min-h-[480px] lg:min-h-[520px] md:pt-28"
       />
@@ -409,14 +409,6 @@ export function EnrolPage() {
             <p className="text-xs text-charcoal/45 text-center mt-3">Shop 24/48 Cooper Street, Strathfield NSW 2135</p>
           </div>
         </section>
-      </FadeIn>
-
-      <FadeIn direction="up">
-        <FirstLessonSection />
-      </FadeIn>
-
-      <FadeIn direction="up">
-        <ParentQuestions />
       </FadeIn>
     </>
   );

@@ -7,9 +7,11 @@ interface FeatureCardProps {
   caption?: string;
   ariaLabel: string;
   className?: string;
+  /** CSS object-position for the photo, when the subject isn't in the middle. Defaults to centre. */
+  imagePosition?: string;
 }
 
-export function FeatureCard({ to, image, title, caption, ariaLabel, className = '' }: FeatureCardProps) {
+export function FeatureCard({ to, image, title, caption, ariaLabel, className = '', imagePosition }: FeatureCardProps) {
   return (
     <Link
       to={to}
@@ -23,6 +25,7 @@ export function FeatureCard({ to, image, title, caption, ariaLabel, className = 
         alt=""
         loading="lazy"
         decoding="async"
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500
                    group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />

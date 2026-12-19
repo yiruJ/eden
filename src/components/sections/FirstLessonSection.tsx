@@ -52,7 +52,7 @@ export function FirstLessonSection({ compact = false }: FirstLessonSectionProps)
                     the card by its visible shape. The <ol> already announces the order, so it's hidden
                     from screen readers. */}
                 <span
-                  className="w-7 shrink-0 font-display italic font-semibold text-4xl leading-none lining-nums tabular-nums text-[#2f7d5b] [text-box:trim-both_cap_alphabetic]"
+                  className="w-7 shrink-0 font-display italic font-semibold text-4xl leading-none lining-nums tabular-nums text-primary [text-box:trim-both_cap_alphabetic]"
                   aria-hidden="true"
                 >
                   {i + 1}
@@ -93,7 +93,7 @@ export function FirstLessonSection({ compact = false }: FirstLessonSectionProps)
                   The lower line reaches -bottom-6 to cross the row gap and meet the next step's upper line. */}
               <div className="flex flex-col items-center" aria-hidden="true">
                 <span className={`mb-3 sm:mb-4 w-px flex-1 ${i > 0 ? 'bg-primary/30' : ''}`} />
-                <span className="font-display italic font-semibold text-5xl sm:text-6xl leading-none lining-nums tabular-nums text-[#2f7d5b] [text-box:trim-both_cap_alphabetic]">
+                <span className="font-display italic font-semibold text-5xl sm:text-6xl leading-none lining-nums tabular-nums text-primary [text-box:trim-both_cap_alphabetic]">
                   {i + 1}
                 </span>
                 <span className="relative mt-3 sm:mt-4 w-px flex-1">

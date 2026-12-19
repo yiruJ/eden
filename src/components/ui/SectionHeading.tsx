@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react';
+
 interface SectionHeadingProps {
   tag?: string;
-  title: string;
+  /** Usually plain text. Pass JSX to stress one word, e.g. <>A community that plays <em>together</em></>. */
+  title: ReactNode;
   subtitle?: string;
   align?: 'left' | 'center';
   className?: string;

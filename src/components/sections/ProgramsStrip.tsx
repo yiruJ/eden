@@ -1,15 +1,15 @@
 import { SectionHeading } from '../ui/SectionHeading';
 import { FeatureCard } from '../ui/FeatureCard';
 import { ProgramTiles } from './ProgramTiles';
-// The Korean church banner on the left is blurred in this copy; teachers.webp is the untouched original.
-import teachersImg from '../../assets/teachersBlurred.webp';
+// The teachers performing as a quartet at an Eden concert.
+import teachersImg from '../../assets/home/teacherHero.jpg';
 
 export function ProgramsStrip() {
   return (
-    <section className="py-14 px-6 md:px-3 bg-white">
+    <section className="py-10 md:py-12 px-6 md:px-3 bg-white">
       {/* Desktop leads with the teachers card, full width, then the programs below it.
-          Phones skip it: TeachersPreview shows the teachers as its own section after the programs.
-          The teachers' faces sit around the middle of the photo, which the default centre crop keeps. */}
+          Phones skip it.
+          The photo is portrait and the card is wide, so it keeps the band about two thirds down where the quartet sits. */}
       <div className="hidden md:block mb-3">
         <FeatureCard
           to="/teachers"
@@ -17,6 +17,7 @@ export function ProgramsStrip() {
           title="Our Teachers"
           caption="Sydney Conservatorium trained"
           ariaLabel="Meet our teachers"
+          imagePosition="50% 72%"
           // A height, not an aspect ratio: a max-height on an aspect box also caps its width, leaving it short of full width.
           className="h-[clamp(320px,36vw,520px)]"
         />

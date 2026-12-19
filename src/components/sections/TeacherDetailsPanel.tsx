@@ -37,7 +37,7 @@ export function TeacherDetailsPanel({ id, open, teacher, column }: TeacherDetail
                 style={{ left: column === 0 ? '25%' : '75%' }}
               />
               <p className="text-xl font-display font-bold text-charcoal tracking-tight">{teacher.name}</p>
-              <p className="mt-0.5 text-sm font-semibold text-[#2f7d5b]">{teacher.instruments.join(' · ')}</p>
+              <p className="mt-0.5 text-sm font-semibold text-primary">{teacher.instruments.join(' · ')}</p>
               <TeacherDetails
                 bio={teacher.bio}
                 highlights={teacher.highlights}

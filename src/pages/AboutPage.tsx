@@ -1,7 +1,7 @@
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { CTABanner } from '../components/sections/CTABanner';
 import { FadeIn } from '../components/ui/FadeIn';
-import aboutImg from '../assets/about.webp';
+import aboutImg from '../assets/home/about.webp';
 import teamHeroImg from '../assets/team/teamHero.webp';
 import { PhotoHero } from '../components/ui/PhotoHero';
 import { SEO } from '../components/SEO';

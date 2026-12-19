@@ -4,8 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#4aaf81',    // green — main brand colour
-        accent: '#ec2f44',     // red — CTAs and key highlights
+        // Eden green, used for every green on the site, buttons with white text included. White on it is 2.7:1,
+        // below WCAG AA; Yiru chose the brand green over a darker shade on 19 Dec 2026. Don't add a darker green.
+        primary: '#4aaf81',
+        accent: '#ec2f44',     // red — small decorative highlights and errors only, never buttons
         background: '#FAF8F4', // warm off-white
         surface: '#eef6f1',    // light mint — alternating sections
         charcoal: '#1a1a1a',   // near black — main text

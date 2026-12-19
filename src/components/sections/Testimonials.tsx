@@ -7,10 +7,9 @@ import { googleReviews } from '../../data/googleReviews';
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="py-16 px-6 bg-surface">
+    <section id="testimonials" className="py-10 md:py-12 px-6 bg-surface">
       <div className="max-w-5xl mx-auto">
         <SectionHeading
-          tag="Testimonials"
           title="Hear it from other parents"
           subtitle="“How is your child finding Eden Music Academy?”"
           className="mb-10 md:mb-12"

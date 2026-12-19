@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/home/logo.png';
 import { programLinks } from '../../data/programs';
 
 const academyLinks = [
@@ -7,6 +7,7 @@ const academyLinks = [
   ...programLinks,
   { label: 'Instruments', to: '/instruments' },
   { label: 'Teachers', to: '/teachers' },
+  { label: 'Our Studio', to: '/studio' },
 ];
 
 const supportLinks = [

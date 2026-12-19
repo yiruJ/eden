@@ -5,7 +5,7 @@ export function ParentQuestions() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
 
   return (
-    <section className="py-16 px-6 bg-white">
+    <section className="py-10 md:py-12 px-6 bg-white">
       <div className="max-w-3xl mx-auto">
         <h2 className="mb-8 md:mb-10 text-3xl sm:text-4xl font-display font-bold text-charcoal leading-tight">
           FAQ
